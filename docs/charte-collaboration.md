@@ -15,3 +15,19 @@
 - Message court et explicite, de forme nominale, moins de 72 caractères (ex. « Ajout des critères de revue »).
 - Vérifier git status et git diff --cached avant chaque commit.
 - Ne jamais committer de mot de passe, token, clé ou fichier personnel.
+
+## 3. Critères de revue
+
+- Le changement correspond à la demande et reste limité à un sujet.
+- Les messages de commits sont clairs et les commits atomiques.
+- Le contenu est lisible et compréhensible par un tiers.
+- Aucun secret ni fichier inutile n'est ajouté.
+- Au moins un pair a relu le diff avant la fusion dans main.
+
+## 4. Traitement des conflits
+
+1. Mettre main à jour : git switch main puis git pull.
+2. Revenir sur la branche et intégrer main : git switch feature/... puis git merge main.
+3. Ouvrir les fichiers en conflit, garder le bon contenu et retirer les marqueurs <<<<<<<, =======, >>>>>>>.
+4. git add des fichiers résolus, puis git commit.
+5. En cas de doute, discuter avec l'auteur de l'autre modification avant de trancher.
